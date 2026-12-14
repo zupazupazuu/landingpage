@@ -68,7 +68,7 @@
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding-bottom:40px;
+    padding-bottom:0;
   }
 
   .gem{ width:96px; height:110px; margin-bottom:22px; animation: float 5s ease-in-out infinite; }
@@ -136,7 +136,7 @@
   }
 
   .links{
-    margin-top:44px;
+    margin-top:24px;
     display:grid;
     grid-template-columns:repeat(1, 1fr);
     gap:clamp(10px, 4vw, 20px);
@@ -192,9 +192,65 @@
     line-height:1;
   }
 
-  footer{ margin-top:56px; text-align:center; }
+  /* ---------- Brand family ---------- */
+  .family{ margin-top:36px; }
+  .family .shop-head{ margin:0 0 6px; }
+  .family .shop-head h2{ font-size:17px; }
+  .family-intro{
+    text-align:center; font-size:13.5px; line-height:1.7;
+    color:var(--ink-soft); max-width:380px; margin:-6px auto 26px;
+  }
+  .brands{ display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:start; }
+  .brand{
+    position:relative; overflow:hidden;
+    display:block; padding:16px 6px; text-align:center;
+    text-decoration:none; color:inherit; border-radius:16px;
+    transition:opacity 0.25s ease;
+  }
+  .brand:hover{ opacity:0.7; }
+  .brand:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; }
+  .brand-mark{ width:30px; height:30px; margin:0 auto 8px; color:var(--ink); }
+  .brand-name{
+    font-family:'Playfair Display', serif; font-weight:500;
+    font-size:clamp(17px, 4.6vw, 22px); line-height:1.2; color:var(--ink);
+  }
+  .brand-sub{
+    font-size:10.5px; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--ink-soft); margin-top:6px;
+  }
+  .brand-line{
+    font-family:'Cormorant Garamond', serif; font-style:italic;
+    font-size:18px; color:var(--ink); margin-top:14px;
+  }
+  .brand-desc{
+    font-size:13.5px; line-height:1.7; color:var(--ink-soft);
+    margin:10px auto 0; max-width:360px;
+  }
+  .brand-tags{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:10px; }
+  .brand-tags span{
+    font-size:11px; letter-spacing:0.04em; padding:5px 11px;
+    border:1px solid var(--line); border-radius:999px; color:var(--ink-soft);
+  }
+  .brand-cta{
+    display:inline-flex; align-items:center; gap:8px; margin-top:20px;
+    padding:11px 22px; border-radius:999px; background:var(--ink); color:var(--white);
+    text-decoration:none; font-size:13px; letter-spacing:0.04em;
+    transition:opacity 0.25s ease;
+  }
+  .brand-cta:hover{ opacity:0.85; }
+  .brand-cta:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+  .brand-cta svg{ width:14px; height:14px; }
+  .brand.pearl .brand-mark{ color:#1f2f4f; }
+  .brand-name .bn-2{ display:block; }
+  .brand.diamonds .brand-name, .brand.diamonds .brand-sub{ color:#3b2418; }
+  .brand.pearl .brand-name, .brand.pearl .brand-sub{ color:#1f2f4f; }
+  .brand.diamonds .brand-tags span{ color:#3b2418; border-color:rgba(59,36,24,0.35); }
+  .brand.pearl .brand-tags span{ color:#1f2f4f; border-color:rgba(31,47,79,0.35); }
+  .brand.pearl .brand-cta{ background:#1f2f4f; }
 
-  .copyright{ margin-top:18px; font-size:11px; letter-spacing:0.06em; color:rgba(42,33,48,0.4); }
+  footer{ margin-top:20px; text-align:center; }
+
+  .copyright{ margin-top:0; font-size:11px; letter-spacing:0.06em; color:rgba(42,33,48,0.4); }
 
   @media (max-width:380px){
     .wrap{ padding:48px 16px 36px; }
@@ -233,8 +289,30 @@
 
   </nav>
 
+  <section class="family" aria-labelledby="family-title">
+    <div class="shop-head"><h2 id="family-title">Sister Brand</h2></div>
+
+    <div class="brands">
+
+      <a class="brand diamonds" href="https://diamonds.zupazupazuu.id/" target="_blank" rel="noopener noreferrer" aria-label="Zupazupazuu Diamonds Jewelery">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20"/><path d="m9 3-1.5 6L12 21l4.5-12L15 3"/></svg>
+        <h3 class="brand-name">Zupazupazuu <span class="bn-2">Diamonds</span></h3>
+        <p class="brand-sub">Jewelery</p>
+        <div class="brand-tags"><span>Moissanite</span><span>Lab-Grown Diamond</span></div>
+      </a>
+
+      <a class="brand pearl" href="https://pearls.zupazupazuu.id/" target="_blank" rel="noopener noreferrer" aria-label="Zupazupazuu Pearls Jewelery">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 8.6a4.6 4.6 0 0 1 4.3-2.3" stroke-linecap="round"/></svg>
+        <h3 class="brand-name">Zupazupazuu <span class="bn-2">Pearls</span></h3>
+        <p class="brand-sub">Jewelery</p>
+        <div class="brand-tags"><span>Freshwater Pearl</span><span>Sea Pearl</span></div>
+      </a>
+
+    </div>
+  </section>
+
   <footer>
-    <p class="copyright">© 2015–2026 ZUPAZUPAZUU CRYSTAL JEWELRY</p>
+    <p class="copyright">© 2015–2026 ZUPAZUPAZUU</p>
   </footer>
 
 </div>
